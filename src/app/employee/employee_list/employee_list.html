@@ -1,0 +1,85 @@
+<div class="employee-dashboard">
+
+  <div class="dashboard-header">
+    <h2 class="dashboard-title">Employee Management</h2>
+
+    <div class="header-actions">
+      <app-search-bar (search)="onSearch($event)"></app-search-bar>
+
+      <button mat-raised-button color="primary" (click)="openForm()">
+        + Add Employee
+      </button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+
+    <mat-card class="kpi-card blue">
+      <h4>Total Employees</h4>
+      <h1>{{ totalEmployees }}</h1>
+    </mat-card>
+
+    <mat-card class="kpi-card green">
+      <h4>Departments</h4>
+      <h1>{{ totalDepartments }}</h1>
+      <p class="muted">Active teams</p>
+    </mat-card>
+
+    <mat-card class="kpi-card orange">
+      <h4>Avg Salary</h4>
+      <h1>₹{{ averageSalary }}</h1>
+      <p class="muted">Company average</p>
+    </mat-card>
+
+    <mat-card class="kpi-card purple">
+      <h4>Active Employees</h4>
+      <h1>{{ activePercentage }}%</h1>
+    </mat-card>
+
+  </div>
+
+
+  <div *ngIf="loading" class="center">
+    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div>
+
+  <table mat-table [dataSource]="dataSource" matSort class="mat-elevation-z8">
+
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+        <td mat-cell *matCellDef="let e">{{ e.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let e">{{ e.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="department">
+        <th mat-header-cell *matHeaderCellDef>Department</th>
+        <td mat-cell *matCellDef="let e">{{ e.department }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="salary">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Salary</th>
+        <td mat-cell *matCellDef="let e">{{ e.salary }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let e">
+          <button mat-button (click)="openForm(e)">Edit</button>
+          <button mat-button color="warn" (click)="delete(e.id)">Delete</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+
+    </table>
+
+</div>

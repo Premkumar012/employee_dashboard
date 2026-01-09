@@ -1,0 +1,70 @@
+.employee-dashboard {
+  padding: 24px;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dashboard-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  padding: 16px;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.kpi-card h1 {
+  margin: 8px 0 0;
+  font-size: 28px;
+}
+
+.blue { background: linear-gradient(135deg, #3f51b5, #5c6bc0); }
+.green { background: linear-gradient(135deg, #43a047, #66bb6a); }
+.orange { background: linear-gradient(135deg, #fb8c00, #ffb74d); }
+.purple { background: linear-gradient(135deg, #8e24aa, #ba68c8); }
+
+.muted {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.table-card {
+  padding: 16px;
+  border-radius: 14px;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 24px;
+  color: #888;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.error-box {
+  background: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}

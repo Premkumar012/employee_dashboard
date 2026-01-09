@@ -1,0 +1,67 @@
+<div class="employee-form-wrapper">
+
+  <mat-card class="employee-form-card">
+
+    <div class="form-header">
+      <h2 class="form-title">
+        {{ selectedEmployeeId ? 'Edit Employee' : 'Add Employee' }}
+      </h2>
+
+      <button mat-icon-button class="close-btn" (click)="close()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <form [formGroup]="employeeForm" (ngSubmit)="submit()">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <mat-icon>
+            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </button>
+
+        <mat-error *ngIf="employeeForm.get('password')?.hasError('required')">
+          Password is required
+        </mat-error>
+
+        <mat-error *ngIf="employeeForm.get('password')?.hasError('minlength')">
+          Minimum 6 characters
+        </mat-error>
+      </mat-form-field>
+
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Department</mat-label>
+        <input matInput formControlName="department">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Salary</mat-label>
+        <input matInput type="number" formControlName="salary">
+      </mat-form-field>
+
+      
+      <button mat-raised-button color="primary" type="submit" [disabled]="employeeForm.invalid || loading">
+        {{ loading ? 'Saving...' : 'Save' }}
+      </button>
+
+
+    </form>
+
+  </mat-card>
+</div>

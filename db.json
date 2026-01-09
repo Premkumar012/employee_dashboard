@@ -1,0 +1,57 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@test.com",
+      "password": "admin",
+      "role": "Admin"
+    },
+    {
+      "id": "2",
+      "email": "employee@test.com",
+      "password": "emp",
+      "role": "Employee"
+    }
+  ],
+  "employees": [
+    {
+      "name": "Premkumar",
+      "email": "prem@gmail.com",
+      "department": "Web Developer",
+      "salary": 60000,
+      "password": "123456",
+      "id": "1"
+    },
+    {
+      "id": "4d27",
+      "name": "Deva",
+      "email": "deva@gmail.com",
+      "department": "Flutter",
+      "salary": 65000
+    },
+    {
+      "id": "ba04",
+      "name": "Aswin",
+      "email": "aswin@gmail.com",
+      "department": "Digital Marketing",
+      "salary": 10000,
+      "password": "123456"
+    },
+    {
+      "id": "57da",
+      "name": "Mani",
+      "email": "mani@gmail.com",
+      "department": "Ux",
+      "salary": 35000,
+      "password": "123456"
+    },
+    {
+      "id": "752a",
+      "name": "kumar",
+      "email": "kumar@gmail.com",
+      "department": "Developer",
+      "salary": 25000,
+      "password": "123456"
+    }
+  ]
+}

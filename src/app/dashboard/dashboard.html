@@ -1,0 +1,44 @@
+<div *ngIf="role === 'Admin'" class="dashboard">
+    <div class="kpi-grid"> <mat-card class="kpi-card blue">
+            <h4>Total Employees</h4>
+            <h1>{{ totalEmployees }}</h1>
+        </mat-card> <mat-card class="kpi-card green">
+            <h4>Active Projects</h4>
+            <h1>6</h1>
+            <p class="muted">Company wide</p>
+        </mat-card> <mat-card class="kpi-card orange">
+            <h4>Attendance Today</h4>
+            <h1>92%</h1>
+            <p class="muted">Avg attendance</p>
+        </mat-card> <mat-card class="kpi-card purple">
+            <h4>Departments</h4>
+            <h1>{{ barChartData.labels?.length }}</h1>
+        </mat-card> </div> 
+    <div class="chart-grid"> <mat-card class="chart-card">
+            <h3>Employees by Department</h3> <canvas baseChart [data]="barChartData" [type]="barChartType"> </canvas>
+        </mat-card> <mat-card class="chart-card">
+            <h3>Department Distribution</h3> <canvas baseChart [data]="pieChartData" [type]="pieChartType"> </canvas>
+        </mat-card> </div>
+</div> 
+
+<div *ngIf="role === 'Employee' && employee" class="dashboard">
+    <div class="kpi-grid"> <mat-card class="kpi-card blue">
+            <h4>Projects Assigned</h4>
+            <h1>0</h1>
+            <p class="muted">No projects yet</p>
+        </mat-card> <mat-card class="kpi-card green">
+            <h4>Attendance</h4>
+            <h1>0%</h1>
+            <p class="muted">Not recorded</p>
+        </mat-card> <mat-card class="kpi-card orange">
+            <h4>Leaves Taken</h4>
+            <h1>0</h1>
+            <p class="muted">This year</p>
+        </mat-card> </div> <mat-card class="profile-card">
+        <h2>Welcome, {{ employee.name }}</h2>
+        <p><b>Email:</b> {{ employee.email }}</p>
+        <p><b>Department:</b> {{ employee.department }}</p>
+        <p><b>Salary:</b> ₹{{ employee.salary }}</p>
+        <p class="muted">No project assigned yet</p>
+    </mat-card>
+</div>
